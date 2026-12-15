@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use ResearchTrust, please cite the repository."
+title: "ResearchTrust"
+type: software
+authors:
+  - family-names: Naressi
+    given-names: Fabian Leo
+repository-code: "https://github.com/fabianleonaressi95/researchtrust"
+license: Apache-2.0
