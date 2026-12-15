@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1.0",
+  "id": "q6-example-open-001",
+  "claim": "Illustrative placeholder for a Q6 repository claim; replace with a precisely scoped claim and source before use.",
+  "status": "OPEN",
+  "evidence": [
+    {
+      "kind": "source",
+      "description": "No specific theorem or computation is asserted by this placeholder."
+    }
+  ],
+  "assumptions": [],
+  "limitations": [
+    "Example template only.",
+    "Not a validation of Q6.",
+    "No independent review or reproduction is claimed."
+  ],
+  "verification": {
+    "method": "Not yet specified",
+    "outcome": "NOT_RUN"
+  },
+  "provenance": {
+    "repository": "https://github.com/fabianleonaressi95/theorem",
+    "ai_assistance": "UNKNOWN",
+    "notes": "Demonstration template; complete provenance before relying on this record."
+  }
+}
