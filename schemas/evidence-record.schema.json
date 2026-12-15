@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fabianleonaressi95/researchtrust/blob/main/schemas/evidence-record.schema.json",
+  "title": "ResearchTrust Evidence Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "claim", "status", "evidence", "limitations"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "id": {"type": "string", "minLength": 1},
+    "claim": {"type": "string", "minLength": 1},
+    "status": {"enum": ["PROVED", "EXACT_CERTIFICATE", "NUMERICALLY_VERIFIED", "CONDITIONAL", "OPEN"]},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "description"],
+        "properties": {
+          "kind": {"enum": ["proof", "certificate", "test", "computation", "source", "review", "other"]},
+          "description": {"type": "string", "minLength": 1},
+          "uri": {"type": "string", "format": "uri"},
+          "artifact_digest": {"type": "string", "pattern": "^(sha256:)?[a-fA-F0-9]{64}$"}
+        }
+      }
+    },
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {"type": "string"},
+        "outcome": {"enum": ["PASS", "FAIL", "PARTIAL", "NOT_RUN"]},
+        "environment": {"type": "string"},
+        "timestamp": {"type": "string", "format": "date-time"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repository": {"type": "string", "format": "uri"},
+        "revision": {"type": "string"},
+        "ai_assistance": {"enum": ["YES", "NO", "UNKNOWN"]},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}
